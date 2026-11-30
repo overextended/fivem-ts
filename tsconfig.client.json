@@ -3,14 +3,15 @@
   "compilerOptions": {
     "types": ["@citizenfx/client"],
     "paths": {
-      "common": ["./src/common/index.ts"],
+      "*/common": ["./src/*/common/", "./src/*/common.ts"],
       "common/*": ["./src/common/*"],
-      "*/common": ["./src/*/common/"],
-      "*": ["./src/*/client/"]
+      "*": ["./src/*/client/", "./src/*/client.ts"]
     }
   },
   "include": [
     "./src/client.ts",
+    "./src/**/common.ts",
+    "./src/**/client.ts",
     "./src/**/client/**/*",
     "./src/**/common/**/*",
     "./src/common/**/*",

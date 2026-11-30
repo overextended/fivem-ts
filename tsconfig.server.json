@@ -3,14 +3,15 @@
   "compilerOptions": {
     "types": ["node", "@citizenfx/server"],
     "paths": {
-      "common": ["./src/common/index.ts"],
+      "*/common": ["./src/*/common/", "./src/*/common.ts"],
       "common/*": ["./src/common/*"],
-      "*/common": ["./src/*/common/"],
-      "*": ["./src/*/server/"]
+      "*": ["./src/*/server/", "./src/*/server.ts"]
     }
   },
   "include": [
     "./src/server.ts",
+    "./src/**/common.ts",
+    "./src/**/server.ts",
     "./src/**/server/**/*",
     "./src/**/common/**/*",
     "./src/common/**/*",
