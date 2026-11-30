@@ -75,7 +75,9 @@ export default async function () {
   }).reduce((acc, [key, value]) => (value ? `${acc}${key} '${value}'\n` : acc), "");
 
   body += `fx_version 'cerulean'
-game 'gta5'
+use_experimental_fxv2_oal 'yes'
+games { 'rdr3', 'gta5' }
+rdr3_warning 'I acknowledge that this is a prerelease build of RedM, and I am aware my resources *will* become incompatible once RedM ships.'
 
 client_script 'dist/client.js'
 server_script 'dist/dummy.js'
@@ -95,11 +97,10 @@ server_script 'dist/dummy.js'
 
   if (body === fxmanifest) return;
 
-  const dummy = `require("./dist/server/server.js");`
+  const dummy = `require("./dist/server/server.js");`;
   fxmanifest = body;
 
   generateInterface("public");
-
 
   await Promise.all([
     writeFile("./fxmanifest.lua", body),
